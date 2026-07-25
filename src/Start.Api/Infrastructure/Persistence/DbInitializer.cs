@@ -23,7 +23,8 @@ public static class DbInitializer
             RazaoSocial = "Tech Solutions Ltda",
             NomeFantasia = "Tech Solutions",
             Cnpj = "12345678000195",
-            CriadoPor = "SystemSeed"
+            CriadoPor = "SystemSeed",
+            CodigoAmazon = "DMTP8"
         };
 
         // 2. Criar Contatos para a Empresa
@@ -78,7 +79,7 @@ public static class DbInitializer
                 Perfil = PerfilUsuario.Admin,
                 ClienteId = null, // Admin não possui vínculo obrigatório
                 CriadoPor = "SystemSeed",
-                SenhaTemporaria = true 
+                SenhaTemporaria = false 
             },
             new Usuario
             {

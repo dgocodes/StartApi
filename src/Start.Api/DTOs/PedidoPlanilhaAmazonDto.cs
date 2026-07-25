@@ -1,5 +1,21 @@
 ﻿namespace Start.Api.DTOs;
 
+public record LinhaPlanilhaTemp(
+    string NumeroPedido,
+    string Fornecedor,
+    string LocalEntrega,
+    string Asin,
+    string Ean,
+    string Modelo,
+    string Titulo,
+    DateTime? InicioPrazo,
+    DateTime? FimPrazo,
+    DateTime? DataPrevista,
+    int QtdSolicitada,
+    int QtdPrevista,
+    decimal CustoUnitario
+);
+
 public record ItemPedidoPlanilhaAmazonRequest(
     string Asin,
     string Ean,
@@ -22,6 +38,5 @@ public record PedidoPlanilhaAmazonRequest(
 
 public record ResultadoImportacaoResponse(
     int TotalPedidosProcessados,
-    int TotalItensProcessados,
     List<string> PedidosCriados
 );

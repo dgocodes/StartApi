@@ -6,6 +6,7 @@ using Scalar.AspNetCore;
 using Start.Api.Endpoints;
 using Start.Api.Infrastructure.Persistence;
 using Start.Api.Infrastructure.Secutiry;
+using Start.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +21,7 @@ builder.Services.Configure<Microsoft.AspNetCore.Http.Json.JsonOptions>(options =
 // 2. Injeção de Dependência dos Serviços de Segurança
 builder.Services.AddScoped<IPasswordHasherService, PasswordHasherService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
+builder.Services.AddScoped<ExcelPedidoAmazonReader>();
 
 builder.Services.AddHttpClient("BrasilApi", client =>
 {

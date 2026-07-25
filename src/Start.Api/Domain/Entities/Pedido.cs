@@ -1,4 +1,6 @@
-﻿namespace Start.Api.Domain.Entities;
+﻿using Start.Api.Domain.Enums;
+
+namespace Start.Api.Domain.Entities;
 
 public class Pedido : BaseAuditableEntity
 {
@@ -9,6 +11,7 @@ public class Pedido : BaseAuditableEntity
     public DateTime? FimPrazo { get; private set; }
     public DateTime? DataPrevista { get; private set; }
     public DateTime DataImportacao { get; private set; }
+    public StatusPedido StatusPedido { get; set; }
 
     // Vínculo opcional com a empresa Cliente do sistema
     public Guid? ClienteId { get; private set; }
@@ -38,6 +41,7 @@ public class Pedido : BaseAuditableEntity
         FimPrazo = fimPrazo;
         DataPrevista = dataPrevista;
         DataImportacao = DateTime.UtcNow;
+        StatusPedido = StatusPedido.Analise;
         ClienteId = clienteId;
     }
 

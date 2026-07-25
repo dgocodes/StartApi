@@ -22,6 +22,10 @@ public class PedidoConfiguration : IEntityTypeConfiguration<Pedido>
         builder.Property(p => p.LocalEntrega)
             .HasMaxLength(150);
 
+        builder.Property(u => u.StatusPedido)
+            .IsRequired()
+            .HasConversion<int>();
+
         // Relacionamento de 1 para N com Itens
         builder.HasMany(p => p.Itens)
             .WithOne()
