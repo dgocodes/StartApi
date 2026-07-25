@@ -42,7 +42,8 @@ public static class AuthEndpoints
                 Nome: usuario.Nome,
                 Email: usuario.Email,
                 Perfil: usuario.Perfil.ToString(),
-                CodigoCliente: usuario.ClienteId
+                CodigoCliente: usuario.ClienteId,
+                usuario.SenhaTemporaria
             );
 
             return Results.Ok(response);
@@ -81,7 +82,8 @@ public static class AuthEndpoints
                 Nome: usuario.Nome,
                 Email: usuario.Email,
                 Perfil: usuario.Perfil.ToString(),
-                CodigoCliente: usuario.ClienteId
+                CodigoCliente: usuario.ClienteId,
+                usuario.SenhaTemporaria
             );
 
             return Results.Ok(response);
@@ -112,5 +114,38 @@ public static class AuthEndpoints
         .WithName("RevogarToken")
         .Produces(StatusCodes.Status204NoContent)
         .Produces(StatusCodes.Status401Unauthorized);
+
+
+        app.MapPost("/api/auth/alterar-senha", async (
+            AlterarSenhaRequest request,
+            ClaimsPrincipal user,
+            ApplicationDbContext context,
+            IPasswordHasherService passwordHasher) =>
+        {
+            // 1. Extrai o ID do usuário a partir do Token JWT
+            var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrEmpty(userId) || !Guid.TryParse(userId, out var userGuid))
+            {
+                return Results.Unauthorized();
+            }
+        
+            // 2. Busca o usuário no banco de dados
+            var usuario = await context.Usuarios.FindAsync(userGuid);
+            if (usuario == null)
+            {
+                return Results.NotFound(new { message = "Usuário não encontrado." });
+            }
+        
+            // 3. Atualiza a senha e desativa a flag de senha temporária
+            usuario.SenhaHash = passwordHasher.HashPassword(request.NovaSenha);
+            usuario.SenhaTemporaria = false;
+        
+            await context.SaveChangesAsync();
+        
+            return Results.Ok(new { message = "Senha alterada com sucesso!" });
+        })
+        .RequireAuthorization() 
+        .WithTags("Auth");
     }
 }

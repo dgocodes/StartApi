@@ -6,7 +6,6 @@ public record BrasilApiCnpjResponse(
     [property: JsonPropertyName("cnpj")] string Cnpj,
     [property: JsonPropertyName("razao_social")] string RazaoSocial,
     [property: JsonPropertyName("nome_fantasia")] string NomeFantasia,
-    [property: JsonPropertyName("situacao_cadastral")] string SituacaoCadastral,
     [property: JsonPropertyName("cdd_municipio_ibge")] int? CodigoMunicipioIbge,
     [property: JsonPropertyName("descricao_situacao_cadastral")] string DescricaoSituacaoCadastral,
     [property: JsonPropertyName("cnae_fiscal_descricao")] string CnaeFiscalDescricao,

@@ -15,4 +15,5 @@ public class Usuario : BaseAuditableEntity
 
     public string? RefreshToken { get; set; }
     public DateTime? RefreshTokenExpiryTime { get; set; }
+    public bool SenhaTemporaria { get; set; } = true; 
 }

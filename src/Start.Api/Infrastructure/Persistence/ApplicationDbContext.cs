@@ -8,6 +8,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Cliente> Clientes => Set<Cliente>();
     public DbSet<Contato> Contatos => Set<Contato>();
     public DbSet<Usuario> Usuarios => Set<Usuario>();
+    public DbSet<Pedido> Pedidos => Set<Pedido>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

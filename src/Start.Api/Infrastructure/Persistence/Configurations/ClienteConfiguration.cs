@@ -27,6 +27,13 @@ public class ClienteConfiguration : IEntityTypeConfiguration<Cliente>
         builder.HasIndex(c => c.Cnpj)
             .IsUnique();
 
+        builder.Property(c => c.CodigoAmazon)
+            .IsRequired()
+            .HasMaxLength(30);
+
+        builder.HasIndex(c => c.CodigoAmazon)
+               .HasDatabaseName("IX_Clientes_CodigoAmazon");
+
         // Relacionamento 1:N com Contatos
         builder.HasMany(c => c.Contatos)
             .WithOne(ct => ct.Cliente)

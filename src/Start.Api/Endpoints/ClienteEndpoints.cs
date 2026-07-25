@@ -34,6 +34,7 @@ public static class ClienteEndpoints
                 RazaoSocial = request.RazaoSocial,
                 NomeFantasia = request.NomeFantasia,
                 Cnpj = request.Cnpj,
+                CodigoAmazon = request.CodigoAmazon,
                 CriadoPor = usuarioLogado,
                 Contatos = request.Contatos?.Select(ct => new Contato
                 {
@@ -42,7 +43,7 @@ public static class ClienteEndpoints
                     Telefone = ct.Telefone,
                     Setor = ct.Setor,
                     CriadoPor = usuarioLogado
-                }).ToList() ?? new List<Contato>()
+                }).ToList() ?? []
             };
 
             await dbContext.Clientes.AddAsync(cliente);
@@ -190,6 +191,7 @@ public static class ClienteEndpoints
             cliente.RazaoSocial,
             cliente.NomeFantasia,
             cliente.Cnpj,
+            cliente.CodigoAmazon,
             cliente.DataCriacao,
             [.. cliente.Contatos.Select(ct => new ContatoResponse(
                 ct.Id,

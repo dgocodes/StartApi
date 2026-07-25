@@ -74,7 +74,8 @@ public static class UsuarioEndpoints
                 novoUsuario.Email,
                 novoUsuario.Perfil.ToString(),
                 novoUsuario.ClienteId,
-                novoUsuario.DataCriacao
+                novoUsuario.DataCriacao,
+                novoUsuario.SenhaTemporaria
             );
 
             return Results.Created($"/api/usuarios/{novoUsuario.Id}", response);
@@ -96,7 +97,8 @@ public static class UsuarioEndpoints
                     u.Email,
                     u.Perfil.ToString(),
                     u.ClienteId,
-                    u.DataCriacao
+                    u.DataCriacao,
+                    u.SenhaTemporaria
                 ))
                 .ToListAsync();
 

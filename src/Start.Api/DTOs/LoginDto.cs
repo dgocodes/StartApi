@@ -12,11 +12,14 @@ public class LoginRequest
     public string Senha { get; set; } = string.Empty;
 }
 
+public record AlterarSenhaRequest(string NovaSenha);
+
 public record LoginResponse(
     string Token,
     string RefreshToken,
     string Nome,
     string Email,
     string Perfil,
-    Guid? CodigoCliente
+    Guid? CodigoCliente,
+    bool SenhaTemporaria
 );

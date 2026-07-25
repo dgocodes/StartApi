@@ -12,6 +12,11 @@ var builder = WebApplication.CreateBuilder(args);
 // 1. Suporte a OpenAPI Nativo (.NET 9)
 builder.Services.AddOpenApi();
 
+builder.Services.Configure<Microsoft.AspNetCore.Http.Json.JsonOptions>(options =>
+{
+    options.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+});
+
 // 2. Injeção de Dependência dos Serviços de Segurança
 builder.Services.AddScoped<IPasswordHasherService, PasswordHasherService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
@@ -22,6 +27,17 @@ builder.Services.AddHttpClient("BrasilApi", client =>
     client.Timeout = TimeSpan.FromSeconds(10);
 
     client.DefaultRequestHeaders.Add("User-Agent", "StartApi/1.0 (seuemail@dominio.com)");
+});
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowReactApp", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173", "http://localhost:3000") // Origem do Vite/React
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials(); // Importante se usar cookies ou credentials
+    });
 });
 
 // 3. Configuração do DbContext (In-Memory)
@@ -72,12 +88,15 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseCors("AllowReactApp");
+
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapAuthEndpoints();
 app.MapUsuarioEndpoints();
 app.MapClienteEndpoints();
+app.MapPedidoEndpoints();
 
 app.Run();
 

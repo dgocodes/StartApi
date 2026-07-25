@@ -12,7 +12,9 @@ public record CreateClienteRequest(
     [StringLength(14, MinimumLength = 14, ErrorMessage = "O CNPJ deve ter exatamente 14 dígitos.")]
     string Cnpj,
 
-    List<CreateContatoRequest> Contatos
+    string CodigoAmazon,
+
+    CreateContatoRequest[] Contatos
 );
 
 public record ClienteResponse(
@@ -20,6 +22,7 @@ public record ClienteResponse(
     string RazaoSocial,
     string NomeFantasia,
     string Cnpj,
+    string CodigoAmazon,
     DateTime DataCriacao,
     List<ContatoResponse> Contatos
 );

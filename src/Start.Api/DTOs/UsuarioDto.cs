@@ -28,5 +28,6 @@ public record UsuarioResponse(
     string Email,
     string Perfil,
     Guid? CodigoCliente,
-    DateTime DataCriacao
+    DateTime DataCriacao,
+    bool SenhaTemporaria
 );

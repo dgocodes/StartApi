@@ -77,7 +77,8 @@ public static class DbInitializer
                 SenhaHash = senhaPadraoHash,
                 Perfil = PerfilUsuario.Admin,
                 ClienteId = null, // Admin não possui vínculo obrigatório
-                CriadoPor = "SystemSeed"
+                CriadoPor = "SystemSeed",
+                SenhaTemporaria = true 
             },
             new Usuario
             {
